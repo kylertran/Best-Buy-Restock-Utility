@@ -16,6 +16,13 @@ The Best Buy Restock Utility is a Java application designed to help users monito
 - Java JDK 8 or higher.
 - A SendGrid API key.
 
+## Configuration
+
+Set these environment variables before running:
+
+- **Email**: `SMTP_HOST`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `EMAIL_FROM`, `EMAIL_TO`
+- **Text messages (Twilio)**: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `SMS_FROM`, `SMS_TO`
+
 ## Contact
 Kyler Tran
 

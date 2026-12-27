@@ -12,8 +12,8 @@ import javax.mail.internet.MimeMessage;
 
 public class SendEmail
 {
-	private static String to = "user@example.com", from = "user@example.com";
-	private static String username = "user@example.com", password = "REDACTED", host = "smtp.kanye.wiki";
+	private static String to = System.getenv("EMAIL_TO"), from = System.getenv("EMAIL_FROM");
+	private static String username = System.getenv("SMTP_USERNAME"), password = System.getenv("SMTP_PASSWORD"), host = System.getenv("SMTP_HOST");
 
 	public static void sendEmail(String url, String name) {
 
@@ -41,7 +41,6 @@ public class SendEmail
 			message.setFrom(new InternetAddress(from));
 		 
 			message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
-			message.addRecipients(Message.RecipientType.BCC, InternetAddress.parse("user@example.com"));
 		 
 			// Set Subject
 			message.setSubject(name + " (IN STOCK)");

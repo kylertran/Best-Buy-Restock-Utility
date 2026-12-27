@@ -6,8 +6,8 @@ import com.twilio.type.PhoneNumber;
 
 public class SendSMS
 {
-	public static final String ACCOUNT_SID = "REDACTED";
-	public static final String AUTH_TOKEN = "REDACTED";
+	public static final String ACCOUNT_SID = System.getenv("TWILIO_ACCOUNT_SID");
+	public static final String AUTH_TOKEN = System.getenv("TWILIO_AUTH_TOKEN");
 	
 	public static void Main(String[] args)
 	
@@ -20,14 +20,14 @@ public class SendSMS
 		Twilio.init(ACCOUNT_SID, AUTH_TOKEN);
 		
 		Message message = Message.creator(
-				new PhoneNumber("+10000000000"),
-				new PhoneNumber("+10000000000"),
+				new PhoneNumber(System.getenv("SMS_TO")),
+				new PhoneNumber(System.getenv("SMS_FROM")),
 				name + " (IN STOCK) " + url
 		).create();
 		
 		/*Message message2 = Message.creator(
-				new PhoneNumber("+10000000000"),
-				new PhoneNumber("+10000000000"),
+				new PhoneNumber(System.getenv("SMS_TO")),
+				new PhoneNumber(System.getenv("SMS_FROM")),
 				name + " (IN STOCK) " + url
 		).create();*/
 		
